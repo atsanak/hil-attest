@@ -78,7 +78,7 @@ to the ELF and flash image:
 hil-attest create \
   --artifact twister-out/<platform>/zephyr/zephyr.elf \
   --artifact twister-out/<platform>/zephyr/zephyr.hex \
-  --junit twister-out/twister.xml \
+  --junit twister-out/twister_report.xml \
   --dut ci/zephyr-dut.json \
   --evidence twister-out/device.log \
   --output twister-out/hil-attestation.json
@@ -86,7 +86,8 @@ hil-attest create \
 
 Replace placeholders with the paths produced by the project. Record the exact
 board qualifier and runner in the DUT JSON. `twister_report.xml` lists each
-test case; `twister.xml` has one entry per test suite.
+test case, so a skipped case makes the result `WARNED`. `twister.xml` has one
+entry per test suite, and the same run can be `PASSED` there.
 
 A Twister run over several test suites builds one `zephyr.elf` per suite. Name
 them by their path with `--artifact-root`:
